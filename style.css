@@ -170,6 +170,52 @@ h1 {
   color: var(--ink);
 }
 
+/* Sürüm notu: indirme bilgisinin altında açılıp kapanır */
+.notes {
+  margin-top: 18px;
+  max-width: 36em;
+  font-size: 15px;
+}
+
+.notes summary {
+  cursor: pointer;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.notes-body {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.notes-body h3 {
+  margin: 18px 0 6px;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.notes-body ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.notes-body li {
+  margin-bottom: 6px;
+}
+
+.notes-body p {
+  margin: 0 0 8px;
+}
+
+.notes-body strong {
+  color: var(--ink);
+}
+
+.notes-body code {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 0.92em;
+}
+
 .note {
   margin: 22px 0 0;
   max-width: 34em;

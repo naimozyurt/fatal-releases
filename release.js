@@ -6,12 +6,16 @@
     ? {
         locale: 'tr-TR',
         info: (v, d, s) => `Sürüm ${v}, ${d}. Kurulum dosyası ${s}. Windows 10 ve 11, 64 bit.`,
-        portable: (s) => `Kurulumsuz (taşınabilir) sürüm, ${s}`
+        portable: (s) => `Kurulumsuz (taşınabilir) sürüm, ${s}`,
+        notes: (v) => `${v} sürümünde neler yeni`,
+        section: 'Türkçe'
       }
     : {
         locale: 'en-GB',
         info: (v, d, s) => `Version ${v}, ${d}. Installer ${s}. Windows 10 and 11, 64-bit.`,
-        portable: (s) => `Portable version (no install), ${s}`
+        portable: (s) => `Portable version (no install), ${s}`,
+        notes: (v) => `What's new in ${v}`,
+        section: 'English'
       }
   try {
     const res = await fetch('https://api.github.com/repos/naimozyurt/fatal-releases/releases/latest', {
@@ -34,7 +38,63 @@
       a.textContent = t.portable(mb(portable.size))
       info.append(document.createElement('br'), a)
     }
+    showNotes(rel.body, version)
   } catch {
     // Bağlantı yoksa düğme sürüm sayfasına gider
+  }
+
+  // Sürüm notu (docs/releases/<sürüm>.md): "## English" / "## Türkçe" bölümlerinden sayfanın dili
+  function showNotes(body, version) {
+    const parts = String(body || '').replace(/\r\n/g, '\n').split(/^## (English|Türkçe)[ \t]*$/m)
+    const i = parts.indexOf(t.section)
+    const text = i > 0 ? parts[i + 1].trim() : ''
+    if (!text) return
+    const box = document.getElementById('notes')
+    box.querySelector('summary').textContent = t.notes(version)
+    box.querySelector('.notes-body').append(...render(text))
+    box.hidden = false
+  }
+
+  // Küçük Markdown: ### başlık, "- " madde, paragraf; satır içinde **kalın** ve `kod`. HTML olarak yorumlanmaz.
+  function inline(text, parent) {
+    for (const piece of text.split(/(\*\*[^*]+\*\*|`[^`]+`)/)) {
+      if (!piece) continue
+      if (piece.startsWith('**') && piece.endsWith('**')) {
+        const b = document.createElement('strong')
+        b.textContent = piece.slice(2, -2)
+        parent.append(b)
+      } else if (piece.startsWith('`') && piece.endsWith('`')) {
+        const c = document.createElement('code')
+        c.textContent = piece.slice(1, -1)
+        parent.append(c)
+      } else parent.append(piece)
+    }
+  }
+
+  function render(text) {
+    const out = []
+    let list = null
+    for (const block of text.split(/\n{2,}/)) {
+      for (const line of block.split('\n')) {
+        if (/^###\s+/.test(line)) {
+          list = null
+          const h = document.createElement('h3')
+          inline(line.replace(/^###\s+/, ''), h)
+          out.push(h)
+        } else if (/^[-*]\s+/.test(line)) {
+          if (!list) out.push((list = document.createElement('ul')))
+          const li = document.createElement('li')
+          inline(line.replace(/^[-*]\s+/, ''), li)
+          list.append(li)
+        } else if (line.trim()) {
+          list = null
+          const p = document.createElement('p')
+          inline(line, p)
+          out.push(p)
+        }
+      }
+      list = null
+    }
+    return out
   }
 })()
