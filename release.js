@@ -7,15 +7,13 @@
         locale: 'tr-TR',
         info: (v, d, s) => `Sürüm ${v}, ${d}. Kurulum dosyası ${s}. Windows 10 ve 11, 64 bit.`,
         portable: (s) => `Kurulumsuz (taşınabilir) sürüm, ${s}`,
-        notes: (v) => `${v} sürümünde neler yeni`,
-        section: 'Türkçe'
+        notes: (v) => `${v} sürümünde neler yeni`
       }
     : {
         locale: 'en-GB',
         info: (v, d, s) => `Version ${v}, ${d}. Installer ${s}. Windows 10 and 11, 64-bit.`,
         portable: (s) => `Portable version (no install), ${s}`,
-        notes: (v) => `What's new in ${v}`,
-        section: 'English'
+        notes: (v) => `What's new in ${v}`
       }
   try {
     const res = await fetch('https://api.github.com/repos/naimozyurt/fatal-releases/releases/latest', {
@@ -38,16 +36,20 @@
       a.textContent = t.portable(mb(portable.size))
       info.append(document.createElement('br'), a)
     }
-    showNotes(rel.body, version)
+    let body = rel.body
+    if (tr) {
+      // GitHub'daki not İngilizce; Türkçe çevirisi sitede (site/notes). Yoksa İngilizcesi gösterilir.
+      const res = await fetch(`../notes/${version}.tr.md`).catch(() => null)
+      if (res && res.ok) body = await res.text()
+    }
+    showNotes(body, version)
   } catch {
     // Bağlantı yoksa düğme sürüm sayfasına gider
   }
 
-  // Sürüm notu (docs/releases/<sürüm>.md): "## English" / "## Türkçe" bölümlerinden sayfanın dili
+  // Sürüm notu: İngilizce sayfada GitHub'daki açıklama (docs/releases/<sürüm>.md), /tr/'de çevirisi
   function showNotes(body, version) {
-    const parts = String(body || '').replace(/\r\n/g, '\n').split(/^## (English|Türkçe)[ \t]*$/m)
-    const i = parts.indexOf(t.section)
-    const text = i > 0 ? parts[i + 1].trim() : ''
+    const text = String(body || '').replace(/\r\n/g, '\n').trim()
     if (!text) return
     const box = document.getElementById('notes')
     box.querySelector('summary').textContent = t.notes(version)
