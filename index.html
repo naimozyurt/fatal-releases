@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fatal: a download manager for Windows</title>
   <meta name="description" content="Fatal brings file, video and torrent downloads into one window and converts what you download. Free, for Windows.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fatal: a download manager for Windows">
+  <meta property="og:description" content="Files, video and torrents in one window. Free, no ads, no account.">
+  <meta property="og:image" content="https://fatal.nicknaim.com/img/home-en.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <link rel="alternate" hreflang="en" href="https://fatal.nicknaim.com/">
@@ -23,7 +28,8 @@
     <div class="hero wrap">
       <div>
         <h1>Files, video and torrents in one window</h1>
-        <p class="lede">Fatal is a free download manager for Windows. Downloads that resume where they stopped, video from a link, torrents, and converting what you download. No account, no data collection.</p>
+        <p class="lede">Fatal is a free download manager for Windows. Downloads that resume where they stopped, video from a link, torrents, and converting what you download. No ads, no account, no data collection.</p>
+        <p class="limits"><strong>It doesn't download from YouTube.</strong> Paid platforms such as Netflix and Spotify aren't supported either. <a href="#rights-holders">Full list</a></p>
 
         <div class="get">
           <a class="download" id="download" href="https://github.com/naimozyurt/fatal-releases/releases/latest">
@@ -33,11 +39,15 @@
           <p class="release" id="release">Windows 10 and 11, 64-bit. <a href="https://github.com/naimozyurt/fatal-releases/releases/latest">All files</a></p>
           <details class="notes" id="notes" hidden><summary></summary><div class="notes-body"></div></details>
           <p class="note">Fatal isn't code-signed, so Windows may say "Windows protected your PC" the first time you run it: choose <strong>More info</strong>, then <strong>Run anyway</strong>. Once installed, Fatal keeps itself up to date.</p>
-          <p class="note">Fatal's interface is in Turkish.</p>
+          <p class="note">Fatal's interface is available in English and Turkish.</p>
         </div>
       </div>
 
       <svg class="mark" viewBox="406 344 488 601" role="img" aria-label="Fatal mark"><polygon fill="currentColor" points="562,354 884,354 808,443 643,443 606,535 745,535 692,606 581,606 558,667 627,667 416,935 504,696 446,696"/></svg>
+    </div>
+
+    <div class="wrap showcase">
+      <img class="shot" src="img/home-en.webp" width="1180" height="640" alt="Fatal's home page: a link has been pasted, and below it Fatal says which tool will download it">
     </div>
 
     <section aria-labelledby="tools-title">
@@ -53,6 +63,36 @@
           <dt>Media Converter</dt>
           <dd>Change format, shrink, trim, add audio tracks and subtitles. Can also run on its own when a download finishes.</dd>
         </dl>
+        <figure class="figure">
+          <img class="shot" src="img/downloads-en.webp" width="1180" height="600" loading="lazy" alt="File Downloader: three files downloading at once, each with its speed, time left and progress bar">
+          <figcaption>Paste the link and Fatal picks the tool. If the connection drops or the computer shuts down, the download resumes where it stopped, as long as the server allows it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap pair">
+        <div>
+          <h2 id="gentle-title">Downloads step aside while you play</h2>
+          <p>With Gentle mode on, downloads slow down or pause when a full-screen game, film or presentation starts, and carry on when you close it. It does the same on a metered connection.</p>
+          <p class="muted">Turn it on in Settings → Downloads; you choose how much to slow down.</p>
+        </div>
+        <div>
+          <h2 id="browser-title">Takes over downloads from your browser</h2>
+          <p>Fatal's extension for Chrome and Edge hands downloads that start in the browser to Fatal, and shows a button for downloading the video on a page. Magnet links open in Torrent.</p>
+          <p class="muted">The extension comes with Fatal but isn't in the browser stores yet: you add it by hand with the "Install the extension" steps in File Downloader.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="phone-title">
+      <div class="wrap split">
+        <div class="prose">
+          <h2 id="phone-title">Send from your phone</h2>
+          <p>From the browser on a phone on the same Wi-Fi, send links to your computer, follow downloads, pause and resume them. Nothing to install on the phone; you pair it with a single-use code.</p>
+          <p class="muted">It's off until you turn it on in Settings. Only use it on a network you trust: the connection isn't encrypted.</p>
+        </div>
+        <img class="shot phone" src="img/phone-en.webp" width="390" height="680" loading="lazy" alt="Fatal in a phone browser: a link box and the list of downloads on the computer">
       </div>
     </section>
 

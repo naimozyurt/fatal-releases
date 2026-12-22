@@ -254,6 +254,59 @@ h1 {
   }
 }
 
+/* Neyi indirmediği, indirmeden önce görünsün */
+.limits {
+  margin: 16px 0 0;
+  max-width: 34em;
+}
+
+/* Ekran görüntüleri: uygulama koyu temada, sayfanın iki temasında da aynı */
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.showcase {
+  padding-bottom: 88px;
+}
+
+.figure {
+  margin: 48px 0 0;
+}
+
+.figure figcaption {
+  margin-top: 14px;
+  max-width: 44em;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 48px;
+}
+
+/* İki kısa bölüm yan yana */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 64px;
+}
+
+.pair p {
+  margin: 0 0 16px;
+}
+
+.phone {
+  width: 300px;
+  border-radius: 24px;
+}
+
 /* İçerik bölümleri */
 section {
   padding-block: 64px;
@@ -363,7 +416,18 @@ footer p {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
-    padding-block: 24px 64px;
+    padding-block: 24px 48px;
+  }
+  .showcase {
+    padding-bottom: 56px;
+  }
+  .pair,
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .phone {
+    width: min(100%, 300px);
   }
   .mark {
     order: -1;
